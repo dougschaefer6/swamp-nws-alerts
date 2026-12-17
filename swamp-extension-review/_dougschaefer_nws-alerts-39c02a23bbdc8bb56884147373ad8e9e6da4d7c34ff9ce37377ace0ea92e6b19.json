@@ -1,0 +1,82 @@
+{
+  "extension": "@dougschaefer/nws-alerts",
+  "version": "2026.12.17.1",
+  "reviewedAt": "2026-12-17T23:00:36Z",
+  "dimensions": [
+    {
+      "id": "credentials-secrets",
+      "verdict": "pass",
+      "note": "No secrets; the required User-Agent is a contact string, not a credential."
+    },
+    {
+      "id": "logging-quality",
+      "verdict": "pass",
+      "note": "Entry and completion logs for both methods with structured properties; locate lists up to 20 failures by id and status."
+    },
+    {
+      "id": "error-handling",
+      "verdict": "pass",
+      "note": "active throws before writing; area+zone rejected before the call; 400s carry parameterErrors; catch narrowed to NwsRequestError."
+    },
+    {
+      "id": "testing-completeness",
+      "verdict": "pass",
+      "note": "createModelTestContext tests against a local fake API cover active, the area+zone rejection, locate reuse, transient retry, all-offshore, all-transient throw, and refresh keeping resolved points on 500s."
+    },
+    {
+      "id": "idempotency-resilience",
+      "verdict": "pass",
+      "note": "Transient lookup failures are re-queried next run; refused points stay unresolved; a refresh never erases a point that resolved before at the same coordinates (re-review defect 1, fixed with a test)."
+    },
+    {
+      "id": "api-contracts",
+      "verdict": "pass",
+      "note": "Parameters, comma-separated area/zone, area/zone exclusivity, capitalised severity, 4-decimal redirect and offshore 500 verified against openapi.json and live GETs; office uses cwa."
+    },
+    {
+      "id": "resource-management",
+      "verdict": "pass",
+      "note": "Error bodies consumed, per-request timeouts; context.signal not observed during backoff (acceptable)."
+    },
+    {
+      "id": "published-surface-hygiene",
+      "verdict": "pass",
+      "note": "No internal identifiers; README examples use example.com and a public downtown coordinate. LICENSE uses the publisher's standard license for all public extensions."
+    },
+    {
+      "id": "schema-strictness",
+      "verdict": "pass",
+      "note": "No passthrough; area, zone and event validated with regexes no stricter than the API spec."
+    },
+    {
+      "id": "lifetime-gc",
+      "verdict": "pass",
+      "note": "Both specs infinite with GC of 200 and 20 versions."
+    },
+    {
+      "id": "crud-completeness",
+      "verdict": "na",
+      "note": "Read-only."
+    },
+    {
+      "id": "preflight-checks",
+      "verdict": "na",
+      "note": "No mutating methods."
+    },
+    {
+      "id": "instance-names",
+      "verdict": "pass",
+      "note": "One write per method; the name argument warns against sharing a name between active and locate."
+    },
+    {
+      "id": "data-access",
+      "verdict": "pass",
+      "note": "Reads its own prior state with readResource."
+    },
+    {
+      "id": "version-upgrades",
+      "verdict": "na",
+      "note": "First release; records without errorStatus are treated as transient."
+    }
+  ]
+}
