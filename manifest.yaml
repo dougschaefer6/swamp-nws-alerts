@@ -1,6 +1,6 @@
 manifestVersion: 1
 name: "@dougschaefer/nws-alerts"
-version: "2026.12.17.1"
+version: "2026.12.17.2"
 description: "Read active watches, warnings and advisories from the National Weather Service API (api.weather.gov) and place your own sites under them. The API is free and keyless; you supply a User-Agent with a contact, as the NWS asks. `active` fetches live alerts for chosen states, marine areas or zones, filtered by event and severity if you like, and stores each with its NWS zone and county codes, SAME codes, timing, VTEC, and the drawn polygon for storm-based warnings. Zone-based alerts have no polygon, so `locate` resolves a list of points to their county, forecast and fire-weather zones, time zone and forecast office, and remembers the answers so later runs only look up new or moved points. Requests retry 429 and 5xx with backoff; points the API cannot place, such as offshore ones, which it answers with HTTP 500, are stored as unresolved with the reason instead of failing the run."
 license: MIT
 repository: https://github.com/dougschaefer6/swamp-nws-alerts

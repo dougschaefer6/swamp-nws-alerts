@@ -149,7 +149,7 @@ function list(v: string[] | undefined): string[] {
  */
 export const model = {
   type: "@dougschaefer/nws-alerts",
-  version: "2026.12.17.1",
+  version: "2026.12.17.2",
   globalArguments: GlobalArgsSchema,
   resources: {
     alerts: {
